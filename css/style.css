@@ -50,9 +50,9 @@ header, section, footer, .kartochka-vozmozhnosti, .kartochka-statistiki, .otzyv,
 
 .konteiner { width: min(var(--shirina-konteinerа), calc(100% - 72px)); margin: 0 auto; }
 
-.sekciya { padding: 50px 0; }
-.sekciya:first-of-type { padding-top: 100px; } 
-.sekciya:last-of-type { padding-bottom: 50px; }
+.sekciya { padding: 64px 0; }
+.sekciya:first-of-type { padding-top: 120px; } 
+.sekciya:last-of-type { padding-bottom: 64px; }
 
 .plaha {
   display: inline-flex; align-items: center; gap: 9px;
@@ -130,7 +130,7 @@ p { line-height: 1.55; }
 }
 .navigaciya .knopka-vhod:hover { background: var(--sinii-temnyi); }
 
-.glavnyi-ekran { display: flex; align-items: flex-start; min-height: 100vh; padding-bottom: 60px; }
+.glavnyi-ekran { display: flex; align-items: flex-start; padding-bottom: 40px; }
 .vnutrennyaya-chast-geroya { width: min(1500px, calc(100% - 100px)); margin: 40px auto 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
 .tekst-geroya { max-width: 650px; position: relative; z-index: 11; }
 .tekst-geroya h1 { max-width: 680px; margin-bottom: 27px; }
@@ -171,10 +171,14 @@ p { line-height: 1.55; }
 .kartochka-vozmozhnosti:nth-child(3).poyavlenie { transition-delay: .16s; }
 .kartochka-vozmozhnosti:nth-child(5).poyavlenie { transition-delay: .08s; }
 .kartochka-vozmozhnosti:nth-child(6).poyavlenie { transition-delay: .16s; }
-.kartochka-vozmozhnosti:nth-child(4) { grid-column: 1 / 2; grid-row: 2 / 3; }
-.kartochka-vozmozhnosti:nth-child(5) { grid-column: 2 / 3; grid-row: 2 / 3; }
-.kartochka-vozmozhnosti:nth-child(6) { grid-column: 3 / 4; grid-row: 2 / 3; }
-.kartochka-vozmozhnosti:nth-child(4), .kartochka-vozmozhnosti:nth-child(6) { margin-top: 50px; }
+
+.kartochka-vozmozhnosti:nth-child(1) { margin-top: 40px; }
+.kartochka-vozmozhnosti:nth-child(2) { margin-top: 0; }
+.kartochka-vozmozhnosti:nth-child(3) { margin-top: 40px; }
+.kartochka-vozmozhnosti:nth-child(4) { margin-top: 40px; }
+.kartochka-vozmozhnosti:nth-child(5) { margin-top: 0; }
+.kartochka-vozmozhnosti:nth-child(6) { margin-top: 40px; }
+
 .kartochka-vozmozhnosti.poyavlenie.vidno:hover { transform: translate3d(0, -9px, 0); box-shadow: 0 20px 45px rgba(57,92,155,.17); }
 .ikonka-kartochki {
   width: 84px; height: 84px; margin: 0 auto 23px; border-radius: 50%;
@@ -205,9 +209,6 @@ p { line-height: 1.55; }
 
 .shapka-otzyvov { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
 .shapka-otzyvov h2 { margin: 0; }
-.upravlenie-otzyvami { display: flex; gap: 10px; }
-.kruglaya-knopka { width: 44px; height: 44px; border-radius: 50%; border: 0; background: white; color: var(--sinii); cursor: pointer; font-size: 22px; transition: .2s; }
-.kruglaya-knopka:hover { background: var(--sinii); color: white; transform: scale(1.06); }
 .lenta-otzyvov { 
   display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; 
   scrollbar-width: thin; scrollbar-color: var(--sinii) transparent; padding-bottom: 10px;
@@ -304,8 +305,8 @@ p { line-height: 1.55; }
 
 @media (max-width: 1366px) {
   .konteiner { width: calc(100% - 60px); }
-  .glavnyi-ekran { min-height: auto; padding: 80px 0; padding-top: 120px; }
-  .vnutrennyaya-chast-geroya { margin: 40px auto 0; }
+  .glavnyi-ekran { padding: 60px 0; padding-top: 120px; }
+  .vnutrennyaya-chast-geroya { margin: 20px auto 0; }
 }
 
 @media (max-width: 1194px) {
@@ -320,10 +321,12 @@ p { line-height: 1.55; }
   .kartinka-o-nas { min-height: 300px; }
 
   .setka-kartochek { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .kartochka-vozmozhnosti:nth-child(4), .kartochka-vozmozhnosti:nth-child(6) { margin-top: 0; }
-  .kartochka-vozmozhnosti:nth-child(4) { grid-column: auto; grid-row: auto; }
-  .kartochka-vozmozhnosti:nth-child(5) { grid-column: auto; grid-row: auto; }
-  .kartochka-vozmozhnosti:nth-child(6) { grid-column: auto; grid-row: auto; }
+  .kartochka-vozmozhnosti:nth-child(1), 
+  .kartochka-vozmozhnosti:nth-child(2), 
+  .kartochka-vozmozhnosti:nth-child(3), 
+  .kartochka-vozmozhnosti:nth-child(4), 
+  .kartochka-vozmozhnosti:nth-child(5), 
+  .kartochka-vozmozhnosti:nth-child(6) { margin-top: 0; }
 
   .raspolozhenie-cifr { grid-template-columns: 1fr; gap: 40px; }
   .kartinka-cifr { order: -1; }
@@ -397,7 +400,6 @@ p { line-height: 1.55; }
     min-height: 100%;
     margin: 0 !important;
   }
-  .upravlenie-otzyvami { display: flex; }
 
   .panel-prizyva { flex-direction: column; text-align: center; padding: 40px 20px; align-items: center; }
   .tekst-prizyva { position: relative; z-index: 2; }
@@ -408,7 +410,7 @@ p { line-height: 1.55; }
   .ssylki-podvala { justify-content: center; }
   .kopirait { text-align: center; }
 
-  .sekciya { padding: 80px 0; }
+  .sekciya { padding: 64px 0; }
   .sekciya:first-of-type { padding-top: 100px; } 
 
   .vnutrennyaya-chast-o-nas { display: flex; flex-direction: column-reverse; gap: 30px; }
@@ -436,10 +438,11 @@ p { line-height: 1.55; }
     width: 100% !important; 
     margin: 0 !important;
   }
-  .upravlenie-otzyvami { display: flex; }
   
   .shapka-vozmozhnostei { flex-direction: column; align-items: flex-start; gap: 10px; }
   .shapka-otzyvov { flex-direction: column; align-items: flex-start; gap: 15px; }
 
   .panel-prizyva { padding: 30px 15px; }
+
+  .sekciya { padding: 40px 0; }
 }
