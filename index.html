@@ -12,7 +12,6 @@
   <main class="stranica" id="top">
     <div class="sloy-puzyrkov" aria-hidden="true" id="bubbleLayer"></div>
 
-    <!-- Шапка с бургер-меню -->
     <header class="shapka">
       <div class="vnutrennyaya-shapka">
         <a class="logotip" href="#top" aria-label="Лотти — на главную">
@@ -20,7 +19,6 @@
           <span>Лотти</span>
         </a>
         
-        <!-- Кнопка-бургер -->
         <button class="burger-menu" id="burgerBtn" aria-label="Открыть меню">
           <span></span>
           <span></span>
@@ -38,7 +36,6 @@
       </div>
     </header>
 
-    <!-- Главный экран -->
     <section class="glavnyi-ekran sekciya" aria-labelledby="hero-title">
       <div class="vnutrennyaya-chast-geroya">
         <div class="tekst-geroya poyavlenie">
@@ -56,7 +53,6 @@
       </div>
     </section>
 
-    <!-- О нас -->
     <section class="o-nas sekciya" id="about">
       <div class="konteiner vnutrennyaya-chast-o-nas">
         <div class="kartinka-o-nas poyavlenie">
@@ -70,24 +66,46 @@
       </div>
     </section>
 
-    <!-- Возможности -->
     <section class="vozmozhnosti sekciya" id="features">
       <div class="konteiner">
         <div class="shapka-vozmozhnostei poyavlenie">
           <div><span class="plaha">Возможности</span><h2>Что ты можешь:</h2></div>
         </div>
         <div class="setka-kartochek">
-          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">◷</div><h3>Трекер настроения</h3><p>Отмечай своё эмоциональное состояние каждый день и наблюдай за динамикой.</p></article>
-          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">♡</div><h3>AI-чат поддержки</h3><p>Общайся с ботом, который выслушает, поддержит и предложит решение в любое время суток.</p></article>
-          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">✳</div><h3>Психологическая помощь</h3><p>Связь с лицензированными психологами для индивидуальных консультаций.</p></article>
-          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">⌁</div><h3>Индекс выгорания</h3><p>Оценивай уровень эмоционального выгорания с помощью проверенных методик.</p></article>
-          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">✓</div><h3>Трекер привычек</h3><p>Формируй полезные привычки для своего здоровья и отслеживай их выполнение.</p></article>
-          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">☼</div><h3>Библиотека антистресс-практик</h3><p>Дыхательные упражнения, медитации, практики — всё в одном месте.</p></article>
+          <article class="kartochka-vozmozhnosti poyavlenie">
+            <div class="ikonka-kartochki"><img src="img/1_Smile.png" alt=""></div>
+            <h3>Трекер настроения</h3>
+            <p>Отмечай своё эмоциональное состояние каждый день и наблюдай за динамикой.</p>
+          </article>
+          <article class="kartochka-vozmozhnosti poyavlenie">
+            <div class="ikonka-kartochki"><img src="img/2_kubik.png" alt=""></div>
+            <h3>AI-чат поддержки</h3>
+            <p>Общайся с ботом, который выслушает, поддержит и предложит решение в любое время суток.</p>
+          </article>
+          <article class="kartochka-vozmozhnosti poyavlenie">
+            <div class="ikonka-kartochki"><img src="img/3_Index.png" alt=""></div>
+            <h3>Психологическая помощь</h3>
+            <p>Связь с лицензированными психологами для индивидуальных консультаций.</p>
+          </article>
+          <article class="kartochka-vozmozhnosti poyavlenie">
+            <div class="ikonka-kartochki"><img src="img/4_Al.png" alt=""></div>
+            <h3>Индекс выгорания</h3>
+            <p>Оценивай уровень эмоционального выгорания с помощью проверенных методик.</p>
+          </article>
+          <article class="kartochka-vozmozhnosti poyavlenie">
+            <div class="ikonka-kartochki"><img src="img/5_kniga.png" alt=""></div>
+            <h3>Трекер привычек</h3>
+            <p>Формируй полезные привычки для своего здоровья и отслеживай их выполнение.</p>
+          </article>
+          <article class="kartochka-vozmozhnosti poyavlenie">
+            <div class="ikonka-kartochki"><img src="img/6_psycho.png" alt=""></div>
+            <h3>Библиотека антистресс-практик</h3>
+            <p>Дыхательные упражнения, медитации, практики — всё в одном месте.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Статистика -->
     <section class="cifry sekciya" id="numbers">
       <div class="konteiner">
         <div class="shapka-cifr poyavlenie"><span class="plaha">Мы в цифрах</span></div>
@@ -105,23 +123,25 @@
       </div>
     </section>
 
-    <!-- Отзывы -->
     <section class="otzyvy sekciya" id="reviews">
       <div class="konteiner">
         <div class="shapka-otzyvov poyavlenie">
           <h2>Истории пользователей</h2>
-          <div class="upravlenie-otzyvami"><button class="kruglaya-knopka" id="reviewPrev" aria-label="Предыдущие отзывы">‹</button><button class="kruglaya-knopka" id="reviewNext" aria-label="Следующие отзывы">›</button></div>
+          <div class="upravlenie-otzyvami">
+            <button class="kruglaya-knopka" id="reviewPrev" aria-label="Предыдущие отзывы">‹</button>
+            <button class="kruglaya-knopka" id="reviewNext" aria-label="Следующие отзывы">›</button>
+          </div>
         </div>
         <div class="lenta-otzyvov" id="reviewTrack">
           <article class="otzyv"><div class="zvezdy">★★★★★</div><p>«Это приложение — моё спасение на удалёнке. Трекер настроения заметил, что я чаще всего грущу по вечерам в пятницу. Начала практиковать дыхательные упражнения из библиотеки — и реально стало легче. А ещё маскот — просто прелесть».</p><footer><strong>Анонимный пользователь</strong>24 апреля 2026</footer></article>
           <article class="otzyv"><div class="zvezdy">★★★★★</div><p>«Сессия — это ад. А с этим приложением ад стал чуть менее адским. Библиотека антистресс-практик спасла перед экзаменом. Очень удобно, что можно прямо из приложения написать психологу».</p><footer><strong>Анонимный пользователь</strong>20 мая 2026</footer></article>
           <article class="otzyv"><div class="zvezdy">★★★★★</div><p>«Честно говоря, я не верил в эти трекеры. Но когда коллега посоветовал — решил попробовать. Индекс выгорания показал красную зону, а я и не замечал, как загнал себя».</p><footer><strong>Анонимный пользователь</strong>2 мая 2026</footer></article>
           <article class="otzyv"><div class="zvezdy">★★★★☆</div><p>«AI-чат реально помогает, когда нет сил говорить с людьми. Иногда хочется больше конкретики. А так — трекер настроения супер, вижу свой прогресс за месяц. И аксолотль милый».</p><footer><strong>Анонимный пользователь</strong>29 мая 2026</footer></article>
+          <article class="otzyv"><div class="zvezdy">★★★★★</div><p>«Пользуюсь уже месяц. Очень нравится, что можно анонимно и без осуждения. Лотти как друг, который всегда на связи. Рекомендую всем, кто чувствует выгорание».</p><footer><strong>Анонимный пользователь</strong>15 июня 2026</footer></article>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="voprosy sekciya" id="faq">
       <div class="konteiner vnutrennyaya-chast-voprosov">
         <div class="kartinka-voprosov poyavlenie"><img src="img/axolotl-faq.png" alt="Лотти рядом с разделом вопросов"></div>
@@ -139,7 +159,6 @@
       </div>
     </section>
 
-    <!-- Призыв к действию -->
     <section class="prizyv sekciya" id="start">
       <div class="panel-prizyva poyavlenie">
         <div class="tekst-prizyva"><h2>Готов начать?</h2><a class="osnovnaya-knopka" href="#features">Начать <span aria-hidden="true">→</span></a></div>
@@ -147,7 +166,6 @@
       </div>
     </section>
 
-    <!-- Подвал -->
     <footer class="podval">
       <div class="vnutrennyaya-chast-podvala">
         <div class="blok-podvala">
