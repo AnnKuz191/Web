@@ -12,14 +12,22 @@
   <main class="stranica" id="top">
     <div class="sloy-puzyrkov" aria-hidden="true" id="bubbleLayer"></div>
 
-    <!-- Шапка (фиксированная, прозрачная) -->
+    <!-- Шапка с бургер-меню -->
     <header class="shapka">
       <div class="vnutrennyaya-shapka">
         <a class="logotip" href="#top" aria-label="Лотти — на главную">
           <img src="img/logo-icon.svg" alt="">
           <span>Лотти</span>
         </a>
-        <nav class="navigaciya" aria-label="Главная навигация">
+        
+        <!-- Кнопка-бургер -->
+        <button class="burger-menu" id="burgerBtn" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="navigaciya" id="navMenu" aria-label="Главная навигация">
           <a href="#about">О нас</a>
           <a href="#features">Возможности</a>
           <a href="#numbers">Статистика</a>
