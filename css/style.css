@@ -24,15 +24,16 @@ button { font: inherit; }
 .stranica {
   position: relative; width: 100%;
   margin: 0 auto; isolation: isolate;
+  overflow: hidden; 
 }
 
-/* --- ПУЗЫРЬКИ --- */
+/* --- ПУЗЫРИКИ --- */
 .sloy-puzyrkov { 
-  position: absolute;
-  z-index: 1; /* Пузырьки над фоном, но под карточками */
-  inset: 0; 
+  position: absolute; 
+  top: 0; left: 0; 
+  width: 100%; height: 100%; 
+  z-index: 1; 
   pointer-events: none;
-  overflow: hidden;
 }
 .puzyrek {
   position: absolute; display: block; border-radius: 50%;
@@ -43,19 +44,14 @@ button { font: inherit; }
   pointer-events: none;
 }
 
-/* Поднимаем контент над пузырьками */
-header, section, footer, .kartochka-vozmozhnosti, .kartochka-statistiki, .otzyv, .panel-prizyva { 
+header, section, footer { 
   position: relative; 
   z-index: 2; 
 }
 
 .konteiner { width: min(var(--shirina-konteinerа), calc(100% - 72px)); margin: 0 auto; }
 
-/* --- СЕКЦИИ (Сокращенные отступы) --- */
-.sekciya { 
-  position: relative; 
-  padding: 60px 0; 
-}
+.sekciya { padding: 60px 0; }
 .sekciya:first-of-type { padding-top: 100px; } 
 .sekciya:last-of-type { padding-bottom: 60px; }
 
@@ -95,11 +91,33 @@ p { line-height: 1.55; }
 }
 .logotip { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 850; }
 .logotip img { width: 43px; height: 43px; object-fit: contain; }
+
+/* --- Бургер --- */
+.burger-menu {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 60;
+}
+.burger-menu span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--chernila);
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
 .navigaciya {
   display: flex; align-items: center; gap: 8px;
   padding: 6px 6px 6px 24px; border-radius: 999px;
   background: rgba(255,255,255,.65); box-shadow: 0 5px 20px rgba(42,80,150,.08);
   font-size: 14px; font-weight: 650;
+  transition: 0.3s ease;
 }
 .navigaciya a:not(.knopka-vhod) {
   padding: 10px 16px; border-radius: 99px; transition: background .2s ease, color .2s ease; white-space: nowrap;
@@ -148,6 +166,7 @@ p { line-height: 1.55; }
   box-shadow: 0 12px 35px rgba(57,92,155,.10);
   text-align: center; overflow: hidden;
   transition: transform .28s ease, box-shadow .28s ease;
+  z-index: 2;
 }
 .kartochka-vozmozhnosti.poyavlenie { opacity: 0; transform: translate3d(110px, 0, 0); }
 .kartochka-vozmozhnosti.poyavlenie.vidno {
@@ -178,6 +197,7 @@ p { line-height: 1.55; }
   text-align: center; box-shadow: 0 8px 22px rgba(57,92,155,.08);
   transition: transform .22s ease, box-shadow .22s ease;
   cursor: pointer;
+  z-index: 2;
 }
 .kartochka-statistiki:hover {
   transform: translateY(-6px) scale(1.02);
@@ -206,6 +226,7 @@ p { line-height: 1.55; }
   background: #ffffff; border-radius: 22px; padding: 25px 23px;
   min-height: 290px; box-shadow: 0 10px 24px rgba(57,92,155,.09);
   transition: transform .25s ease;
+  z-index: 2;
 }
 .otzyv:hover { transform: translateY(-7px); }
 .zvezdy { color: #3970f5; letter-spacing: 3px; margin-bottom: 17px; }
@@ -240,6 +261,7 @@ p { line-height: 1.55; }
   padding: 50px 8%; min-height: 260px;
   box-shadow: 0 18px 35px rgba(49,104,245,.19);
   overflow: hidden;
+  z-index: 2;
 }
 .panel-prizyva h2 { margin: 0 0 22px; }
 .panel-prizyva .osnovnaya-knopka { background: white; color: var(--sinii); min-width: 160px; }
@@ -327,15 +349,44 @@ p { line-height: 1.55; }
   .panel-prizyva { padding: 40px 6%; }
 }
 
-@media (max-width: 834px) {
-  .shapka { height: auto; padding: 15px 0; }
-  .vnutrennyaya-shapka { flex-direction: column; gap: 15px; align-items: center; }
-  .navigaciya { flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px 15px; }
-  
-  .glavnyi-ekran { padding-top: 180px; }
 
-  h1 { font-size: 48px; }
-  h2 { font-size: 32px; }
+@media (max-width: 834px) {
+  .shapka { height: 80px; padding: 0 20px; align-items: center; }
+  .vnutrennyaya-shapka { width: 100%; justify-content: space-between; align-items: center; }
+  .logotip { gap: 8px; font-size: 18px; }
+  .logotip img { width: 36px; height: 36px; }
+  
+  .burger-menu { display: flex; }
+  .burger-menu.aktiv span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .burger-menu.aktiv span:nth-child(2) { opacity: 0; }
+  .burger-menu.aktiv span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .navigaciya {
+    position: absolute;
+    top: 80px; left: 0; width: 100%;
+    background: rgba(255,255,255,0.95);
+    flex-direction: column;
+    padding: 20px;
+    gap: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: translateY(-150%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+    border-radius: 0 0 20px 20px;
+  }
+  .navigaciya.aktiv {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .navigaciya a { width: 100%; text-align: center; padding: 10px; }
+  .navigaciya .knopka-vhod { width: auto; align-self: center; padding: 10px 30px; }
+
+  .glavnyi-ekran { padding-top: 120px; }
+
+  h1 { font-size: 42px; }
+  h2 { font-size: 30px; }
 
   .setka-kartochek { grid-template-columns: 1fr; }
   .kartochka-vozmozhnosti { min-height: auto; padding: 30px 20px; }
@@ -344,7 +395,6 @@ p { line-height: 1.55; }
   .kartochka-statistiki { min-height: 120px; padding: 20px 10px; }
   .kartochka-statistiki strong { font-size: 26px; }
 
-  /* --- ИСПРАВЛЕНИЕ ОТЗЫВОВ (2 колонки) --- */
   .lenta-otzyvov { 
     display: grid; 
     grid-template-columns: repeat(2, 1fr); 
@@ -376,22 +426,10 @@ p { line-height: 1.55; }
   .konteiner { width: calc(100% - 30px); }
   .vnutrennyaya-chast-geroya { width: calc(100% - 30px); }
   
-  .shapka { padding: 10px 0; }
-  .vnutrennyaya-shapka { gap: 10px; }
-  .glavnyi-ekran { padding-top: 150px; }
-
   h1 { font-size: 32px; }
-  h2 { font-size: 26px; }
+  h2 { font-size: 24px; }
   .plaha { font-size: 14px; padding: 8px 16px; }
   .tekst-geroya p { font-size: 16px; }
-
-  .navigaciya { font-size: 12px; padding: 8px; gap: 6px; width: 100%; justify-content: center; }
-  .navigaciya a { padding: 6px 10px; }
-  .navigaciya .knopka-vhod { padding: 6px 14px; }
-  .logotip img { width: 34px; height: 34px; }
-
-  .kartinka-geroya { min-height: 300px; }
-  .maskot-geroya { width: 90%; }
 
   .setka-statistiki { grid-template-columns: 1fr; }
   .lenta-otzyvov { grid-template-columns: 1fr; }
