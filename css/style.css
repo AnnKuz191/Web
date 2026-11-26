@@ -339,83 +339,198 @@ p { line-height: 1.55; }
   .panel-prizyva { padding: 40px 6%; }
 }
 
-@media (max-width: 834px) {
-  .shapka { height: 80px; padding: 0 20px; align-items: center; }
-  .vnutrennyaya-shapka { width: 100%; justify-content: space-between; align-items: center; }
-  .logotip { gap: 8px; font-size: 18px; }
-  .logotip img { width: 36px; height: 36px; }
-  
-  .burger-menu { display: flex; }
-  .burger-menu.aktiv span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-  .burger-menu.aktiv span:nth-child(2) { opacity: 0; }
-  .burger-menu.aktiv span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+@media (min-width: 601px) and (max-width: 834px) {
+  .shapka {
+    height: 80px;
+    padding: 0 30px;
+  }
+
+  .vnutrennyaya-shapka {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .logotip {
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .logotip img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .burger-menu {
+    display: none;
+  }
 
   .navigaciya {
-    position: fixed;
-    top: 80px; left: 0; width: 100%;
-    background: #ffffff;
-    flex-direction: column;
-    padding: 30px 20px;
-    gap: 20px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    transform: translateY(-150%);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 999;
-    border-radius: 0 0 20px 20px;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
-  .navigaciya.aktiv {
-    transform: translateY(0);
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: auto;
+    padding: 4px;
     opacity: 1;
     pointer-events: auto;
-  }
-  .navigaciya a { width: 100%; text-align: center; padding: 12px; font-size: 16px; }
-  .navigaciya .knopka-vhod { width: auto; align-self: center; padding: 12px 40px; }
-
-  .glavnyi-ekran { padding-top: 120px; }
-
-  h1 { font-size: 42px; }
-  h2 { font-size: 30px; }
-
-  .setka-kartochek { grid-template-columns: 1fr; }
-  .kartochka-vozmozhnosti { min-height: auto; padding: 30px 20px; }
-
-  .setka-statistiki { grid-template-columns: repeat(2, 1fr); gap: 15px; }
-  .kartochka-statistiki { min-height: 120px; padding: 20px 10px; }
-  .kartochka-statistiki strong { font-size: 26px; }
-
-  .lenta-otzyvov { 
-    display: grid !important; 
-    grid-template-columns: 1fr !important; 
-    gap: 15px !important; 
-    overflow-x: hidden; 
-    overflow-y: visible;
-    padding-bottom: 0;
-  }
-  .otzyv { 
-    flex: none !important; 
-    width: 100% !important; 
-    scroll-snap-align: none; 
-    min-height: 100%;
-    margin: 0 !important;
+    transform: none;
+    border-radius: 999px;
+    background: rgba(255,255,255,.75);
+    box-shadow: 0 5px 20px rgba(42,80,150,.08);
   }
 
-  .panel-prizyva { flex-direction: column; text-align: center; padding: 40px 20px; align-items: center; }
-  .tekst-prizyva { position: relative; z-index: 2; }
-  .maskot-prizyva { width: 60%; margin: 20px auto -40px auto; }
+  .navigaciya a:not(.knopka-vhod) {
+    width: auto;
+    padding: 8px 9px;
+    font-size: 12px;
+  }
 
-  .vnutrennyaya-chast-podvala { flex-direction: column; align-items: center; text-align: center; gap: 30px; }
-  .blok-podvala { align-items: center; }
-  .ssylki-podvala { justify-content: center; }
-  .kopirait { text-align: center; }
+  .navigaciya .knopka-vhod {
+    width: auto;
+    padding: 9px 16px;
+    font-size: 12px;
+  }
 
-  .sekciya { padding: 64px 0; }
-  .sekciya:first-of-type { padding-top: 100px; } 
+  .glavnyi-ekran.sekciya {
+    padding-top: 100px;
+    padding-bottom: 12px;
+  }
 
-  .vnutrennyaya-chast-o-nas { display: flex; flex-direction: column-reverse; gap: 30px; }
-  .kartinka-o-nas { min-height: auto; }
+  .vnutrennyaya-chast-geroya {
+    width: calc(100% - 80px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 18px;
+    align-items: center;
+    text-align: left;
+  }
+
+  .tekst-geroya {
+    width: 100%;
+    max-width: 390px;
+    margin: 0;
+  }
+
+  .tekst-geroya h1 {
+    font-size: clamp(36px, 5vw, 42px);
+    line-height: 1.14;
+    margin-bottom: 16px;
+  }
+
+  .tekst-geroya p {
+    max-width: 360px;
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .osnovnaya-knopka {
+    min-width: 145px;
+    padding: 11px 18px;
+  }
+
+  .kartinka-geroya {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .obnyat-maskota {
+    width: 100%;
+  }
+
+  .maskot-geroya {
+    width: 100%;
+  }
+
+  .o-nas.sekciya {
+    padding-top: 28px;
+    padding-bottom: 30px;
+  }
+
+  .vnutrennyaya-chast-o-nas {
+    position: relative;
+    width: calc(100% - 80px);
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 28px;
+    align-items: center;
+    text-align: left;
+  }
+
+  .kartinka-o-nas {
+    position: relative;
+    min-width: 0;
+    min-height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .kartinka-o-nas::before {
+    content: "О нас";
+    position: absolute;
+    top: -38px;
+    left: 0;
+    z-index: 3;
+    padding: 9px 19px;
+    border-radius: 30px;
+    background: rgba(141,180,255,.65);
+    color: var(--chernila);
+    font-size: 17px;
+    font-weight: 750;
+  }
+
+  .kartinka-o-nas img {
+    width: min(280px, 100%);
+    height: auto;
+  }
+
+  .tekst-o-nas {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .tekst-o-nas h2 {
+    display: none;
+  }
+
+  .tekst-o-nas p {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .vozmozhnosti.sekciya {
+    padding-top: 24px;
+  }
+
+  .shapka-vozmozhnostei {
+    margin-bottom: 28px;
+  }
+
+  .shapka-vozmozhnostei h2 {
+    font-size: 30px;
+    margin: 0;
+  }
+
+  .setka-kartochek {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .kartochka-vozmozhnosti,
+  .kartochka-vozmozhnosti:nth-child(n) {
+    min-width: 0;
+    min-height: 250px;
+    margin-top: 0;
+    padding: 26px 18px;
+  }
 }
+
 
 @media (max-width: 375px) {
   .konteiner { width: calc(100% - 30px); }
