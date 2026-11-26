@@ -100,3 +100,20 @@ document.querySelectorAll('.knopka-voprosa').forEach(knopka => {
 const lentaOtzyvov = document.getElementById('reviewTrack');
 document.getElementById('reviewPrev').addEventListener('click', () => lentaOtzyvov.scrollBy({ left: -320, behavior: 'smooth' }));
 document.getElementById('reviewNext').addEventListener('click', () => lentaOtzyvov.scrollBy({ left: 320, behavior: 'smooth' }));
+
+// --- Бургер-меню ---
+const burgerBtn = document.getElementById('burgerBtn');
+const navMenu = document.getElementById('navMenu');
+
+burgerBtn.addEventListener('click', () => {
+  burgerBtn.classList.toggle('aktiv');
+  navMenu.classList.toggle('aktiv');
+});
+
+
+navMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    burgerBtn.classList.remove('aktiv');
+    navMenu.classList.remove('aktiv');
+  });
+});
