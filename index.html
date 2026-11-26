@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e1e8ef">
+  <meta name="description" content="Лотти — твой личный AI-компаньон для заботы о ментальном здоровье.">
+  <title>Лотти — заботься о себе</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="stranica" id="top">
+    <div class="sloy-puzyrkov" aria-hidden="true" id="bubbleLayer"></div>
+
+    <!-- Шапка (фиксированная, прозрачная) -->
+    <header class="shapka">
+      <div class="vnutrennyaya-shapka">
+        <a class="logotip" href="#top" aria-label="Лотти — на главную">
+          <img src="img/logo-icon.svg" alt="">
+          <span>Лотти</span>
+        </a>
+        <nav class="navigaciya" aria-label="Главная навигация">
+          <a href="#about">О нас</a>
+          <a href="#features">Возможности</a>
+          <a href="#numbers">Статистика</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">FAQ</a>
+          <a class="knopka-vhod" href="#start">Войти</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="glavnyi-ekran sekciya" aria-labelledby="hero-title">
+      <div class="vnutrennyaya-chast-geroya">
+        <div class="tekst-geroya poyavlenie">
+          <h1 id="hero-title">Заботься о своём<br>ментальном здоровье<br>вместе с Лотти!</h1>
+          <p>Твой личный AI-компаньон для отслеживания настроения, борьбы с выгоранием и ежедневной психологической поддержки.</p>
+          <a class="osnovnaya-knopka" href="#start">Начать <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="kartinka-geroya">
+          <span class="iskra-geroya odin"></span><span class="iskra-geroya dva"></span>
+          <div class="obnyat-maskota" id="mascotWrap">
+            <img class="maskot-geroya" id="heroMascot" src="img/axolotl-hero.png" alt="Розовый аксолотль Лотти">
+            <i class="blik-glaz levyi" aria-hidden="true"></i><i class="blik-glaz pravyi" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- О нас -->
+    <section class="o-nas sekciya" id="about">
+      <div class="konteiner vnutrennyaya-chast-o-nas">
+        <div class="kartinka-o-nas poyavlenie">
+          <img id="aboutMascot" src="img/axolotl-about.png" alt="Лотти приветствует посетителей">
+        </div>
+        <div class="tekst-o-nas poyavlenie">
+          <span class="plaha">О нас</span>
+          <h2>Поддержка, которая<br>всегда рядом</h2>
+          <p>Мы — команда разработчиков, объединённых одной идеей: сделать ментальную поддержку доступной, простой и дружелюбной.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Возможности -->
+    <section class="vozmozhnosti sekciya" id="features">
+      <div class="konteiner">
+        <div class="shapka-vozmozhnostei poyavlenie">
+          <div><span class="plaha">Возможности</span><h2>Что ты можешь:</h2></div>
+        </div>
+        <div class="setka-kartochek">
+          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">◷</div><h3>Трекер настроения</h3><p>Отмечай своё эмоциональное состояние каждый день и наблюдай за динамикой.</p></article>
+          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">♡</div><h3>AI-чат поддержки</h3><p>Общайся с ботом, который выслушает, поддержит и предложит решение в любое время суток.</p></article>
+          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">✳</div><h3>Психологическая помощь</h3><p>Связь с лицензированными психологами для индивидуальных консультаций.</p></article>
+          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">⌁</div><h3>Индекс выгорания</h3><p>Оценивай уровень эмоционального выгорания с помощью проверенных методик.</p></article>
+          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">✓</div><h3>Трекер привычек</h3><p>Формируй полезные привычки для своего здоровья и отслеживай их выполнение.</p></article>
+          <article class="kartochka-vozmozhnosti poyavlenie"><div class="ikonka-kartochki">☼</div><h3>Библиотека антистресс-практик</h3><p>Дыхательные упражнения, медитации, практики — всё в одном месте.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="cifry sekciya" id="numbers">
+      <div class="konteiner">
+        <div class="shapka-cifr poyavlenie"><span class="plaha">Мы в цифрах</span></div>
+        <div class="raspolozhenie-cifr">
+          <div class="setka-statistiki">
+            <div class="kartochka-statistiki poyavlenie"><strong>100+</strong><span>Антистресс-практик</span></div>
+            <div class="kartochka-statistiki poyavlenie"><strong>24/7</strong><span>AI-поддержка</span></div>
+            <div class="kartochka-statistiki poyavlenie"><strong>100%</strong><span>Анонимный формат</span></div>
+            <div class="kartochka-statistiki poyavlenie"><strong>87%</strong><span>Снизили уровень стресса за 4 недели</span></div>
+            <div class="kartochka-statistiki poyavlenie"><strong>10 000+</strong><span>Пользователей за месяц</span></div>
+            <div class="kartochka-statistiki poyavlenie"><strong>98%</strong><span>Точность эмпатии</span></div>
+          </div>
+          <div class="kartinka-cifr poyavlenie"><img src="img/axolotl-numbers.png" alt="Лотти рядом с нашими результатами"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="otzyvy sekciya" id="reviews">
+      <div class="konteiner">
+        <div class="shapka-otzyvov poyavlenie">
+          <h2>Истории пользователей</h2>
+          <div class="upravlenie-otzyvami"><button class="kruglaya-knopka" id="reviewPrev" aria-label="Предыдущие отзывы">‹</button><button class="kruglaya-knopka" id="reviewNext" aria-label="Следующие отзывы">›</button></div>
+        </div>
+        <div class="lenta-otzyvov" id="reviewTrack">
+          <article class="otzyv"><div class="zvezdy">★★★★★</div><p>«Это приложение — моё спасение на удалёнке. Трекер настроения заметил, что я чаще всего грущу по вечерам в пятницу. Начала практиковать дыхательные упражнения из библиотеки — и реально стало легче. А ещё маскот — просто прелесть».</p><footer><strong>Анонимный пользователь</strong>24 апреля 2026</footer></article>
+          <article class="otzyv"><div class="zvezdy">★★★★★</div><p>«Сессия — это ад. А с этим приложением ад стал чуть менее адским. Библиотека антистресс-практик спасла перед экзаменом. Очень удобно, что можно прямо из приложения написать психологу».</p><footer><strong>Анонимный пользователь</strong>20 мая 2026</footer></article>
+          <article class="otzyv"><div class="zvezdy">★★★★★</div><p>«Честно говоря, я не верил в эти трекеры. Но когда коллега посоветовал — решил попробовать. Индекс выгорания показал красную зону, а я и не замечал, как загнал себя».</p><footer><strong>Анонимный пользователь</strong>2 мая 2026</footer></article>
+          <article class="otzyv"><div class="zvezdy">★★★★☆</div><p>«AI-чат реально помогает, когда нет сил говорить с людьми. Иногда хочется больше конкретики. А так — трекер настроения супер, вижу свой прогресс за месяц. И аксолотль милый».</p><footer><strong>Анонимный пользователь</strong>29 мая 2026</footer></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="voprosy sekciya" id="faq">
+      <div class="konteiner vnutrennyaya-chast-voprosov">
+        <div class="kartinka-voprosov poyavlenie"><img src="img/axolotl-faq.png" alt="Лотти рядом с разделом вопросов"></div>
+        <div class="spisok-voprosov poyavlenie">
+          <h2>Часто задаваемые вопросы</h2>
+          <div class="vopros otkryt">
+            <button class="knopka-voprosa" aria-expanded="true">А мои данные в безопасности?<span class="plyusik">+</span></button>
+            <div class="otvet-na-vopros"><div><p>Да. Мы не передаём данные третьим лицам. Вся информация хранится в зашифрованном виде. Ты можешь удалить свой аккаунт в любой момент — все данные сотрутся.</p></div></div>
+          </div>
+          <div class="vopros"><button class="knopka-voprosa" aria-expanded="false">Что такое AI-чат? С кем я там говорю?<span class="plyusik">+</span></button><div class="otvet-na-vopros"><div><p>Это чат с AI-компаньоном Лотти: он поможет сформулировать мысли, поддержит и предложит практики для повседневной заботы о себе. Он не заменяет профессиональную психологическую или медицинскую помощь.</p></div></div></div>
+          <div class="vopros"><button class="knopka-voprosa" aria-expanded="false">Что делать, если я забыл пароль?<span class="plyusik">+</span></button><div class="otvet-na-vopros"><div><p>На экране входа выбери восстановление пароля и следуй инструкции из письма.</p></div></div></div>
+          <div class="vopros"><button class="knopka-voprosa" aria-expanded="false">Как часто надо пользоваться приложением?<span class="plyusik">+</span></button><div class="otvet-na-vopros"><div><p>Так часто, как комфортно тебе. Даже несколько минут в день могут стать полезной привычкой — не нужно стремиться к идеальному расписанию.</p></div></div></div>
+          <div class="vopros"><button class="knopka-voprosa" aria-expanded="false">Можно ли пользоваться анонимно?<span class="plyusik">+</span></button><div class="otvet-na-vopros"><div><p>Да, в макете предусмотрен анонимный формат использования.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="prizyv sekciya" id="start">
+      <div class="panel-prizyva poyavlenie">
+        <div class="tekst-prizyva"><h2>Готов начать?</h2><a class="osnovnaya-knopka" href="#features">Начать <span aria-hidden="true">→</span></a></div>
+        <img class="maskot-prizyva" src="img/axolotl-cta.png" alt="Лотти выглядывает из-за синей панели">
+      </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="podval">
+      <div class="vnutrennyaya-chast-podvala">
+        <div class="blok-podvala">
+          <a class="logotip-podvala" href="#top"><img src="img/logo-icon.svg" alt=""><span>Лотти</span></a>
+          <div class="socseti">
+            <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+            <a href="#" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.847 2.457 2.27 4.607 2.863 4.607.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .644.271.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.593.744z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            <a href="#" aria-label="Дзен"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 0c-.57 0-1.13.02-1.68.06A11.82 11.82 0 0 0 0 12c0 .55.02 1.11.06 1.68A11.82 11.82 0 0 0 12 24c.55 0 1.11-.02 1.68-.06A11.82 11.82 0 0 0 24 12c0-.55-.02-1.11-.06-1.68A11.82 11.82 0 0 0 12 0zm0 2.16c.43 0 .86.02 1.28.05A9.66 9.66 0 0 1 21.84 11.2a9.66 9.66 0 0 1-8.56 8.56c-.42.03-.85.05-1.28.05a9.66 9.66 0 0 1-8.56-8.56c-.03-.42-.05-.85-.05-1.28a9.66 9.66 0 0 1 8.56-8.56c.42-.03.85-.05 1.28-.05zm0 2.16a7.68 7.68 0 0 0-7.68 7.68 7.68 7.68 0 0 0 7.68 7.68 7.68 7.68 0 0 0 7.68-7.68 7.68 7.68 0 0 0-7.68-7.68zm-1.6 2.16h1.6v5.52h5.52v1.6h-5.52v5.52h-1.6v-5.52H5.48v-1.6h5.52V6.48z"/></svg></a>
+          </div>
+        </div>
+        <div class="blok-podvala">
+          <div class="ssylki-podvala">
+            <a href="#privacy">Конфиденциальность</a>
+            <a href="#terms">Условия</a>
+            <a href="#cookies">Cookies</a>
+          </div>
+          <div class="kopirait">© 2026 Лотти. Все права защищены</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

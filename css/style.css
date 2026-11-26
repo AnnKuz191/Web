@@ -1,0 +1,403 @@
+:root {
+  --chernila: #17264a;
+  --sinii: #3168f5;
+  --sinii-temnyi: #2455d8;
+  --blednyi: #e1e8ef;
+  --belyi: #fff;
+  --shirina-konteinerа: 1240px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0; color: var(--chernila);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #f0f4f9 0%, #dbe4f0 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.stranica {
+  position: relative; width: 100%;
+  margin: 0 auto; isolation: isolate;
+}
+
+/* --- ПУЗЫРЬКИ --- */
+.sloy-puzyrkov { 
+  position: absolute;
+  z-index: 1; /* Пузырьки над фоном, но под карточками */
+  inset: 0; 
+  pointer-events: none;
+  overflow: hidden;
+}
+.puzyrek {
+  position: absolute; display: block; border-radius: 50%;
+  background: rgba(49, 104, 245, .2);
+  border: 1px solid rgba(255,255,255,.6);
+  box-shadow: inset 1px 1px 4px rgba(255,255,255,.5);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Поднимаем контент над пузырьками */
+header, section, footer, .kartochka-vozmozhnosti, .kartochka-statistiki, .otzyv, .panel-prizyva { 
+  position: relative; 
+  z-index: 2; 
+}
+
+.konteiner { width: min(var(--shirina-konteinerа), calc(100% - 72px)); margin: 0 auto; }
+
+/* --- СЕКЦИИ (Сокращенные отступы) --- */
+.sekciya { 
+  position: relative; 
+  padding: 60px 0; 
+}
+.sekciya:first-of-type { padding-top: 100px; } 
+.sekciya:last-of-type { padding-bottom: 60px; }
+
+.plaha {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 11px 22px; border-radius: 30px;
+  background: rgba(141,180,255,.65); color: var(--chernila);
+  font-weight: 750; font-size: 19px; letter-spacing: -.02em;
+}
+
+h1,h2,h3,p { margin-top: 0; }
+h1 { font-size: clamp(42px, 4.5vw, 72px); line-height: 1.04; letter-spacing: -.055em; }
+h2 { font-size: clamp(32px, 3vw, 48px); line-height: 1.08; letter-spacing: -.045em; }
+p { line-height: 1.55; }
+
+.osnovnaya-knopka {
+  display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+  min-width: 178px; padding: 15px 25px; border: 0; border-radius: 999px;
+  color: #fff; background: var(--sinii); font-weight: 750; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(49,104,245,.18);
+  transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+}
+.osnovnaya-knopka:hover { background: var(--sinii-temnyi); transform: translateY(-3px); box-shadow: 0 13px 25px rgba(49,104,245,.25); }
+.osnovnaya-knopka:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #163eaa; outline-offset: 4px; }
+
+/* --- Шапка --- */
+.shapka {
+  position: fixed; top: 0; left: 0; width: 100%; height: 104px;
+  display: flex; align-items: center; z-index: 50;
+  background: transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.vnutrennyaya-shapka {
+  width: min(1540px, calc(100% - 80px)); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logotip { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 850; }
+.logotip img { width: 43px; height: 43px; object-fit: contain; }
+.navigaciya {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 24px; border-radius: 999px;
+  background: rgba(255,255,255,.65); box-shadow: 0 5px 20px rgba(42,80,150,.08);
+  font-size: 14px; font-weight: 650;
+}
+.navigaciya a:not(.knopka-vhod) {
+  padding: 10px 16px; border-radius: 99px; transition: background .2s ease, color .2s ease; white-space: nowrap;
+}
+.navigaciya a:not(.knopka-vhod):hover {
+  background: rgba(49, 104, 245, 0.08);
+  color: var(--sinii);
+}
+.navigaciya .knopka-vhod { 
+  padding: 10px 24px; color: white; background: var(--sinii); border-radius: 99px; 
+  transition: background .2s ease;
+}
+.navigaciya .knopka-vhod:hover { background: var(--sinii-temnyi); }
+
+/* --- Главный экран --- */
+.glavnyi-ekran { display: flex; align-items: flex-start; min-height: 100vh; padding-bottom: 60px; }
+.vnutrennyaya-chast-geroya { width: min(1500px, calc(100% - 100px)); margin: 40px auto 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
+.tekst-geroya { max-width: 650px; position: relative; z-index: 11; }
+.tekst-geroya h1 { max-width: 680px; margin-bottom: 27px; }
+.tekst-geroya p { max-width: 520px; font-size: 20px; margin-bottom: 30px; }
+.kartinka-geroya { position: relative; min-height: 630px; display: grid; place-items: center; }
+.obnyat-maskota { position: relative; width: min(610px, 100%); line-height: 0; }
+.maskot-geroya { width: 100%; height: auto; filter: drop-shadow(0 20px 10px rgba(214,91,128,.08)); transform-origin: 50% 70%; will-change: transform; }
+.blik-glaz { position: absolute; z-index: 2; width: 8px; height: 8px; border-radius: 50%; background: #fff; pointer-events: none; will-change: transform; }
+.blik-glaz.levyi { left: 34.8%; top: 41.2%; }
+.blik-glaz.pravyi { left: 61.2%; top: 41.2%; }
+.iskra-geroya { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #5485f5; opacity: .8; }
+.iskra-geroya.odin { left: 10%; top: 24%; width: 13px; height: 13px; }
+.iskra-geroya.dva { right: 12%; top: 35%; width: 24px; height: 24px; opacity: .35; }
+
+/* --- О нас --- */
+.vnutrennyaya-chast-o-nas { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 80px; }
+.kartinka-o-nas { display: flex; justify-content: center; align-items: center; min-height: 440px; }
+.kartinka-o-nas img { width: min(410px, 100%); height: auto; transform-origin: center bottom; will-change: transform; }
+.tekst-o-nas { max-width: 610px; }
+.tekst-o-nas h2 { margin: 28px 0 22px; }
+.tekst-o-nas p { font-size: 21px; }
+
+/* --- Возможности --- */
+.shapka-vozmozhnostei { display: flex; align-items: end; justify-content: space-between; margin-bottom: 50px; }
+.shapka-vozmozhnostei h2 { margin: 22px 0 0; }
+.setka-kartochek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 25px; align-items: start; }
+.kartochka-vozmozhnosti {
+  min-height: 300px; padding: 36px 30px 32px; border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(57,92,155,.10);
+  text-align: center; overflow: hidden;
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.kartochka-vozmozhnosti.poyavlenie { opacity: 0; transform: translate3d(110px, 0, 0); }
+.kartochka-vozmozhnosti.poyavlenie.vidno {
+  opacity: 1; transform: translate3d(0, 0, 0);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease;
+}
+.kartochka-vozmozhnosti:nth-child(2).poyavlenie { transition-delay: .08s; }
+.kartochka-vozmozhnosti:nth-child(3).poyavlenie { transition-delay: .16s; }
+.kartochka-vozmozhnosti:nth-child(4).poyavlenie { transition-delay: .08s; }
+.kartochka-vozmozhnosti:nth-child(5).poyavlenie { transition-delay: .16s; }
+.kartochka-vozmozhnosti:nth-child(6).poyavlenie { transition-delay: .24s; }
+.kartochka-vozmozhnosti:nth-child(even) { margin-top: 50px; }
+.kartochka-vozmozhnosti.poyavlenie.vidno:hover { transform: translate3d(0, -9px, 0); box-shadow: 0 20px 45px rgba(57,92,155,.17); }
+.ikonka-kartochki {
+  width: 84px; height: 84px; margin: 0 auto 23px; border-radius: 50%;
+  display: grid; place-items: center; background: #3970f5; color: white;
+  font-size: 35px; box-shadow: 0 9px 20px rgba(49,104,245,.2);
+}
+.kartochka-vozmozhnosti h3 { font-size: 22px; margin-bottom: 12px; }
+.kartochka-vozmozhnosti p { margin: 0 auto; max-width: 280px; color: #405071; font-size: 16px; }
+
+/* --- Статистика --- */
+.shapka-cifr { margin-bottom: 40px; }
+.raspolozhenie-cifr { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 40px; }
+.setka-statistiki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.kartochka-statistiki {
+  min-height: 142px; padding: 26px 15px; border-radius: 22px; background: #ffffff;
+  text-align: center; box-shadow: 0 8px 22px rgba(57,92,155,.08);
+  transition: transform .22s ease, box-shadow .22s ease;
+  cursor: pointer;
+}
+.kartochka-statistiki:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(57,92,155,.15);
+}
+.kartochka-statistiki strong { display: block; color: var(--sinii); font-size: 30px; letter-spacing: -.04em; margin-bottom: 10px; }
+.kartochka-statistiki span { font-size: 14px; line-height: 1.35; display: block; }
+.kartinka-cifr { display: flex; justify-content: center; align-items: center; }
+.kartinka-cifr img { width: min(390px, 100%); height: auto; }
+
+/* --- Отзывы --- */
+.shapka-otzyvov { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+.shapka-otzyvov h2 { margin: 0; }
+.upravlenie-otzyvami { display: flex; gap: 10px; }
+.kruglaya-knopka { width: 44px; height: 44px; border-radius: 50%; border: 0; background: white; color: var(--sinii); cursor: pointer; font-size: 22px; transition: .2s; }
+.kruglaya-knopka:hover { background: var(--sinii); color: white; transform: scale(1.06); }
+.lenta-otzyvov { 
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; 
+  scrollbar-width: thin; scrollbar-color: var(--sinii) transparent; padding-bottom: 10px;
+}
+.lenta-otzyvov::-webkit-scrollbar { height: 6px; }
+.lenta-otzyvov::-webkit-scrollbar-track { background: rgba(255,255,255,.5); border-radius: 10px; }
+.lenta-otzyvov::-webkit-scrollbar-thumb { background: var(--sinii); border-radius: 10px; }
+.otzyv {
+  flex: 0 0 calc(25% - 15px); scroll-snap-align: start;
+  background: #ffffff; border-radius: 22px; padding: 25px 23px;
+  min-height: 290px; box-shadow: 0 10px 24px rgba(57,92,155,.09);
+  transition: transform .25s ease;
+}
+.otzyv:hover { transform: translateY(-7px); }
+.zvezdy { color: #3970f5; letter-spacing: 3px; margin-bottom: 17px; }
+.otzyv p { font-size: 15px; line-height: 1.5; color: #354563; }
+.otzyv footer { margin-top: 20px; font-size: 13px; color: #75819a; }
+.otzyv footer strong { display: block; color: var(--chernila); margin-bottom: 4px; }
+
+/* --- FAQ --- */
+.vnutrennyaya-chast-voprosov { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+.kartinka-voprosov img { width: min(500px, 100%); height: auto; }
+.spisok-voprosov h2 { margin-bottom: 30px; }
+.vopros { border-bottom: 1px solid rgba(49,104,245,.22); }
+.knopka-voprosa {
+  width: 100%; padding: 20px 0; border: 0; background: transparent; color: var(--chernila);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  text-align: left; font-size: 19px; font-weight: 700; cursor: pointer;
+}
+.plyusik { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: var(--sinii); color: white; display: grid; place-items: center; font-size: 21px; transition: transform .2s; }
+.otvet-na-vopros { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+.otvet-na-vopros > div { overflow: hidden; }
+.otvet-na-vopros p { margin: 0; padding: 0 48px 0 0; color: #455575; font-size: 16px; }
+.vopros.otkryt .otvet-na-vopros { grid-template-rows: 1fr; }
+.vopros.otkryt .otvet-na-vopros p { padding-bottom: 20px; }
+.vopros.otkryt .plyusik { transform: rotate(45deg); }
+
+/* --- Призыв к действию --- */
+.prizyv { display: flex; align-items: center; }
+.panel-prizyva {
+  width: 100%; max-width: 1420px; margin: 0 auto;
+  background: #3168f5; color: white; border-radius: 30px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 50px 8%; min-height: 260px;
+  box-shadow: 0 18px 35px rgba(49,104,245,.19);
+  overflow: hidden;
+}
+.panel-prizyva h2 { margin: 0 0 22px; }
+.panel-prizyva .osnovnaya-knopka { background: white; color: var(--sinii); min-width: 160px; }
+.panel-prizyva .osnovnaya-knopka:hover { background: #eaf0ff; }
+.maskot-prizyva { 
+  width: min(440px, 40%); 
+  height: auto; 
+  margin-bottom: -60px;
+  margin-right: 5%;
+}
+
+/* --- Подвал --- */
+.podval {
+  display: flex; align-items: center; padding: 40px 0;
+  color: #FFFFFF; background: #3168f5;
+  position: relative; z-index: 10;
+}
+.vnutrennyaya-chast-podvala {
+  width: min(1540px, calc(100% - 80px)); margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 30px;
+}
+.blok-podvala { display: flex; flex-direction: column; gap: 15px; }
+.logotip-podvala { font-size: 20px; font-weight: 850; display: flex; gap: 10px; align-items: center; color: #fff; }
+.logotip-podvala img { width: 40px; height: 40px; }
+.socseti { display: flex; gap: 15px; align-items: center; }
+.socseti a { 
+  display: grid; place-items: center; width: 38px; height: 38px; 
+  border-radius: 50%; background: rgba(255,255,255,.15); 
+  color: #fff; transition: background .2s, transform .2s; 
+}
+.socseti a:hover { background: rgba(255,255,255,.3); transform: translateY(-2px); }
+.socseti svg { width: 20px; height: 20px; }
+.ssylki-podvala { display: flex; gap: 26px; flex-wrap: wrap; font-size: 14px; color: #FFFFFF; }
+.ssylki-podvala a { color: #FFFFFF; transition: opacity .2s; }
+.ssylki-podvala a:hover { opacity: .7; }
+.kopirait { color: #FFFFFF; font-size: 13px; text-align: right; }
+
+/* --- Анимация появления --- */
+.poyavlenie { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+.poyavlenie.vidno { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .poyavlenie, .kartochka-vozmozhnosti.poyavlenie { opacity: 1; transform: none; }
+}
+
+/* ========================================= */
+/* --- Адаптив --- */
+/* ========================================= */
+
+@media (max-width: 1440px) {
+  .vnutrennyaya-chast-geroya { width: calc(100% - 80px); }
+  .vnutrennyaya-shapka, .vnutrennyaya-chast-podvala { width: calc(100% - 60px); }
+  .panel-prizyva { max-width: calc(100% - 60px); }
+}
+
+@media (max-width: 1366px) {
+  .konteiner { width: calc(100% - 60px); }
+  .glavnyi-ekran { min-height: auto; padding: 80px 0; padding-top: 120px; }
+  .vnutrennyaya-chast-geroya { margin: 40px auto 0; }
+}
+
+@media (max-width: 1194px) {
+  .vnutrennyaya-chast-geroya { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+  .tekst-geroya { margin: 0 auto; }
+  .tekst-geroya p { margin-left: auto; margin-right: auto; }
+  .kartinka-geroya { min-height: 400px; }
+  .maskot-geroya { width: min(480px, 80%); }
+
+  .vnutrennyaya-chast-o-nas { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .tekst-o-nas { margin: 0 auto; }
+  .kartinka-o-nas { min-height: 300px; }
+
+  .setka-kartochek { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .kartochka-vozmozhnosti:nth-child(even) { margin-top: 0; }
+
+  .raspolozhenie-cifr { grid-template-columns: 1fr; gap: 40px; }
+  .kartinka-cifr { order: -1; }
+  .setka-statistiki { grid-template-columns: repeat(3, 1fr); }
+
+  .vnutrennyaya-chast-voprosov { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .spisok-voprosov { text-align: left; }
+  .kartinka-voprosov { display: flex; justify-content: center; }
+
+  .panel-prizyva { padding: 40px 6%; }
+}
+
+@media (max-width: 834px) {
+  .shapka { height: auto; padding: 15px 0; }
+  .vnutrennyaya-shapka { flex-direction: column; gap: 15px; align-items: center; }
+  .navigaciya { flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px 15px; }
+  
+  .glavnyi-ekran { padding-top: 180px; }
+
+  h1 { font-size: 48px; }
+  h2 { font-size: 32px; }
+
+  .setka-kartochek { grid-template-columns: 1fr; }
+  .kartochka-vozmozhnosti { min-height: auto; padding: 30px 20px; }
+
+  .setka-statistiki { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+  .kartochka-statistiki { min-height: 120px; padding: 20px 10px; }
+  .kartochka-statistiki strong { font-size: 26px; }
+
+  /* --- ИСПРАВЛЕНИЕ ОТЗЫВОВ (2 колонки) --- */
+  .lenta-otzyvov { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px; 
+    overflow-x: hidden; 
+    overflow-y: visible;
+    padding-bottom: 0;
+  }
+  .otzyv { 
+    flex: none; 
+    width: 100%; 
+    scroll-snap-align: none; 
+    min-height: 100%;
+    margin: 0;
+  }
+  .upravlenie-otzyvami { display: none; }
+
+  .panel-prizyva { flex-direction: column; text-align: center; padding: 40px 20px; align-items: center; }
+  .tekst-prizyva { position: relative; z-index: 2; }
+  .maskot-prizyva { width: 60%; margin: 20px auto -40px auto; }
+
+  .vnutrennyaya-chast-podvala { flex-direction: column; align-items: center; text-align: center; gap: 30px; }
+  .blok-podvala { align-items: center; }
+  .ssylki-podvala { justify-content: center; }
+  .kopirait { text-align: center; }
+}
+
+@media (max-width: 375px) {
+  .konteiner { width: calc(100% - 30px); }
+  .vnutrennyaya-chast-geroya { width: calc(100% - 30px); }
+  
+  .shapka { padding: 10px 0; }
+  .vnutrennyaya-shapka { gap: 10px; }
+  .glavnyi-ekran { padding-top: 150px; }
+
+  h1 { font-size: 32px; }
+  h2 { font-size: 26px; }
+  .plaha { font-size: 14px; padding: 8px 16px; }
+  .tekst-geroya p { font-size: 16px; }
+
+  .navigaciya { font-size: 12px; padding: 8px; gap: 6px; width: 100%; justify-content: center; }
+  .navigaciya a { padding: 6px 10px; }
+  .navigaciya .knopka-vhod { padding: 6px 14px; }
+  .logotip img { width: 34px; height: 34px; }
+
+  .kartinka-geroya { min-height: 300px; }
+  .maskot-geroya { width: 90%; }
+
+  .setka-statistiki { grid-template-columns: 1fr; }
+  .lenta-otzyvov { grid-template-columns: 1fr; }
+  
+  .shapka-vozmozhnostei { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .shapka-otzyvov { flex-direction: column; align-items: flex-start; gap: 15px; }
+
+  .panel-prizyva { padding: 30px 15px; }
+}
