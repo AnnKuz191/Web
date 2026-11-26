@@ -97,10 +97,6 @@ document.querySelectorAll('.knopka-voprosa').forEach(knopka => {
   });
 });
 
-const lentaOtzyvov = document.getElementById('reviewTrack');
-document.getElementById('reviewPrev').addEventListener('click', () => lentaOtzyvov.scrollBy({ left: -320, behavior: 'smooth' }));
-document.getElementById('reviewNext').addEventListener('click', () => lentaOtzyvov.scrollBy({ left: 320, behavior: 'smooth' }));
-
 const burgerBtn = document.getElementById('burgerBtn');
 const navMenu = document.getElementById('navMenu');
 
