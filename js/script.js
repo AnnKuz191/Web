@@ -1,16 +1,16 @@
 const sloyPuzyrkov = document.getElementById('bubbleLayer');
 const dannyePuzyrkov = [
-  [5,4,13],[22,7,9],[48,3,15],[74,9,10],[91,14,13],[13,19,17],
-  [36,22,10],[60,26,13],[84,31,9],[7,38,12],[28,43,18],[52,47,10],
-  [77,53,14],[94,59,9],[17,65,11],[42,70,15],[68,76,10],[87,83,17],
-  [9,90,12],[31,95,9],[57,88,13],[72,98,11],[96,43,14],[3,57,9],
-  [45,34,11],[63,14,18],[25,79,10],[81,67,12]
+  [5,4,45],[22,7,35],[48,3,50],[74,9,40],[91,14,45],[13,19,55],
+  [36,22,38],[60,26,48],[84,31,35],[7,38,42],[28,43,60],[52,47,40],
+  [77,53,50],[94,59,38],[17,65,45],[42,70,55],[68,76,40],[87,83,60],
+  [9,90,42],[31,95,35],[57,88,48],[72,98,45],[96,43,50],[3,57,38],
+  [45,34,40],[63,14,65],[25,79,45],[81,67,50]
 ];
 
 const puzyrkiElementy = dannyePuzyrkov.map(([x, y, size], i) => {
   const el = document.createElement('i');
   el.className = 'puzyrek';
-  el.style.cssText = `left:${x}%;top:${y}%;width:${size}px;height:${size}px;opacity:${.28 + (i % 4) * .12}`;
+  el.style.cssText = `left:${x}%;top:${y}%;width:${size}px;height:${size}px;opacity:${.35 + (i % 4) * .15}`;
   el.dataset.depth = (i % 5 + 1) * 0.1;
   sloyPuzyrkov.appendChild(el);
   return el;
@@ -101,7 +101,6 @@ const lentaOtzyvov = document.getElementById('reviewTrack');
 document.getElementById('reviewPrev').addEventListener('click', () => lentaOtzyvov.scrollBy({ left: -320, behavior: 'smooth' }));
 document.getElementById('reviewNext').addEventListener('click', () => lentaOtzyvov.scrollBy({ left: 320, behavior: 'smooth' }));
 
-// Бургер-меню
 const burgerBtn = document.getElementById('burgerBtn');
 const navMenu = document.getElementById('navMenu');
 
