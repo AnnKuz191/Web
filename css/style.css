@@ -1137,3 +1137,36 @@ p { line-height: 1.55; }
     align-items: center;
     justify-content: space-between;
   }
+
+  @media screen and (max-width: 600px) {
+  .lenta-otzyvov {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 14px !important;
+  }
+
+  .lenta-otzyvov .otzyv {
+    display: flex !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 280px;
+    box-sizing: border-box;
+    padding: 22px 20px !important;
+  }
+
+  .lenta-otzyvov .otzyv p {
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: auto;
+  }
+
+  .zvezdy {
+    white-space: nowrap;
+  }
+}
