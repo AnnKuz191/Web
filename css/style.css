@@ -1170,3 +1170,100 @@ p { line-height: 1.55; }
     white-space: nowrap;
   }
 }
+
+  @media (max-width: 600px) {
+
+  .shapka {
+    height: 72px;
+    padding: 0 15px;
+    background: rgba(225, 232, 239, 0.9);
+  }
+
+  .vnutrennyaya-shapka {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logotip {
+    gap: 8px;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .logotip img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .burger-menu {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .navigaciya {
+    position: absolute;
+    top: 65px;
+    left: 15px;
+    right: 15px;
+    width: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+
+    padding: 15px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(42, 80, 150, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+
+    transition: opacity .3s ease,
+                transform .3s ease,
+                visibility .3s ease;
+
+    z-index: 1005;
+  }
+
+  .navigaciya.aktiv {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .navigaciya a:not(.knopka-vhod) {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 15px;
+  }
+
+  .navigaciya .knopka-vhod {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    text-align: center;
+  }
+
+  .burger-menu.aktiv span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .burger-menu.aktiv span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger-menu.aktiv span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
