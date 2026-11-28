@@ -1267,3 +1267,11 @@ p { line-height: 1.55; }
     transform: translateY(-8px) rotate(-45deg);
   }
 }
+
+  @media (max-width: 600px) {
+  #burgerBtn {
+    display: flex !important;
+    background: red !important;
+    outline: 3px solid yellow !important;
+  }
+}
